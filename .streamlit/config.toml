@@ -1,0 +1,23 @@
+[server]
+# Only this computer can open the app.
+address = "localhost"
+maxUploadSize = 20
+showEmailPrompt = false
+
+[logger]
+# Also stops Streamlit's pop-up that advertises its developer tooling.
+hideWelcomeMessage = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "dark"
+primaryColor = "#3b82f6"
+backgroundColor = "#0a1020"
+secondaryBackgroundColor = "#111a2e"
+textColor = "#e6ecf7"

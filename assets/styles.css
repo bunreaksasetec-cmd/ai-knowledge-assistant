@@ -1,0 +1,76 @@
+:root {
+  --navy-900: #0a1020; --navy-800: #111a2e; --navy-700: #1a2742;
+  --line: #24334f; --blue: #3b82f6; --cyan: #38bdf8;
+  --text: #e6ecf7; --muted: #93a4c3;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+}
+.block-container { max-width: 1180px; padding-top: 3.5rem; }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
+.brand { display: flex; gap: .75rem; align-items: center; margin-bottom: 1.25rem; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+  border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--blue), var(--cyan)); box-shadow: var(--shadow); }
+.brand-name { font-weight: 700; font-size: .98rem; line-height: 1.25; }
+.brand-tag { color: var(--muted); font-size: .72rem; line-height: 1.35; }
+.status-box { margin-top: 1.5rem; padding: .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--navy-900); }
+.status-title { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+.status-row { display: flex; align-items: center; gap: .5rem; font-size: .84rem; padding: .18rem 0; }
+.status-detail { margin-left: auto; color: var(--muted); font-size: .76rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot-ok { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.dot-bad { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
+/* Headers */
+.page-header { margin-bottom: 1.4rem; }
+.page-header h1 { font-size: 2rem; padding: .1rem 0; }
+.page-header p { color: var(--muted); margin: 0; }
+.eyebrow { color: var(--cyan); font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
+.hero { padding: 2rem 2.2rem; border-radius: 20px; border: 1px solid var(--line); margin-bottom: 1rem; box-shadow: var(--shadow);
+  background: radial-gradient(circle at 90% 0%, rgba(59,130,246,.35), transparent 55%), var(--navy-800); }
+.hero h1 { font-size: 2.1rem; padding: .35rem 0; }
+.hero p { color: var(--muted); max-width: 640px; margin: 0; }
+
+/* Cards */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.stat-card { padding: 1.1rem 1.25rem; border-radius: 16px; background: var(--navy-800); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.stat-label { color: var(--muted); font-size: .8rem; }
+.stat-value { font-size: 2.1rem; font-weight: 700; line-height: 1.25; }
+.stat-hint { color: var(--muted); font-size: .74rem; }
+.doc-card { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; margin-bottom: .6rem;
+  border-radius: 14px; background: var(--navy-800); border: 1px solid var(--line); }
+.doc-icon { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--navy-700); color: var(--cyan); font-size: .7rem; font-weight: 700; }
+.doc-main { min-width: 0; flex: 1; }
+.doc-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-meta { color: var(--muted); font-size: .76rem; }
+.badge { font-size: .7rem; padding: .15rem .6rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.badge-ok { color: #34d399; border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.08); }
+.empty-state { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
+.section-label { color: var(--muted); font-size: .78rem; margin-bottom: .3rem; }
+
+/* Chat: AI replies are cards, user messages are tinted blue */
+[data-testid="stChatMessage"] { border-radius: 16px; padding: .9rem 1rem; border: 1px solid var(--line);
+  background: var(--navy-800); box-shadow: var(--shadow); }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.38); box-shadow: none; }
+
+/* Buttons and links */
+.stButton > button, .stFormSubmitButton > button { border-radius: 10px; }
+[data-testid="stMain"] [data-testid="stPageLink"] a { border: 1px solid var(--line); border-radius: 10px;
+  background: var(--navy-700); padding: .45rem .9rem; justify-content: center; }
+[data-testid="stMain"] [data-testid="stPageLink"] a:hover { border-color: var(--blue); }
+
+@media (max-width: 640px) {
+  .block-container { padding-left: 1rem; padding-right: 1rem; }
+  .hero { padding: 1.4rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .badge { display: none; }
+}
+
+/* Narrower windows: put the upload panel below the chat instead of squeezing it */
+@media (max-width: 1150px) {
+  .st-key-assistant_layout [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-assistant_layout [data-testid="stColumn"] { min-width: 100%; }
+}

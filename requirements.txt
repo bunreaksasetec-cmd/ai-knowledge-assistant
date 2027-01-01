@@ -1,0 +1,11 @@
+# Tested with Python 3.13 (Linux) and 3.14 (Windows) (3.11 or newer is required).
+streamlit==1.69.0
+langchain-core==1.9.8
+langchain-text-splitters==1.2.0
+langchain-ollama==1.2.0
+sentence-transformers==6.3.0
+chromadb==1.5.9
+pypdf==7.4.2
+httpx==0.29.0
+python-dotenv==1.2.5
+pytest==9.2.0

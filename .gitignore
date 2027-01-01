@@ -1,0 +1,30 @@
+# Environments and secrets
+venv/
+.venv/
+**/venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private user data: documents, vector database, registry, settings
+data/*
+!data/documents/
+data/documents/*
+!data/documents/.gitkeep
+!data/chroma_db/
+data/chroma_db/*
+!data/chroma_db/.gitkeep
+
+# Local logs and editor files
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+setup_log.txt
+
+# Personal notes, kept local
+docs/INTERVIEW_GUIDE.md
